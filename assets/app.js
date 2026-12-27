@@ -38,7 +38,7 @@ const visit=k=>{const v=V[k];$$("#vtabs button").forEach(b=>b.setAttribute("aria
  set("#vbody",`<div><img class="iso" src="img/d/${v[4]}.webp" alt=""><p>${v[1]}</p><ol class="steps">${v[2].map(s=>`<li>${s}</li>`).join("")}</ol></div><div class="vplans">${v[5].map(p=>`<figure>${route(p[1],R[p[2]],v[3])}<figcaption>${p[0]}</figcaption></figure>`).join("")}</div><div class="vimgs">${v[6].map(i=>`<button data-v="${i}"><img loading="lazy" src="img/${i}-1280.webp" width="1280" height="720" alt="${N[+i.slice(1)]}"><span>${N[+i.slice(1)]}</span></button>`).join("")}</div>`)};
 $("#vtabs").onclick=e=>{const b=e.target.closest("button");if(b)visit(b.dataset.k)};visit("A");
 /* gallery */
-const LAY={p:["w","","","w","","","t","t","t","","","w"],a:["w","","","t","t","t","",""]},ORD={p:[1,2,3,4,5,6,7,9,10,8,11,12],a:[2,3,5,7,9,10,8,12]};
+const LAY={p:["w","","","w","","","t","t","t","","","w"],a:["w","","","t","t","t","",""]},ORD={p:[1,2,3,4,5,6,7,8,9,10,11,12],a:[2,3,5,7,8,9,10,12]};
 let cur="p";const gal=k=>{cur=k;$$(".gal .seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==k));set("#mos",ORD[k].map((n,i)=>`<button class="${LAY[k][i]}" data-v="${k+z(n)}"><img loading="lazy" src="img/${k+z(n)}-1280.webp" srcset="img/${k+z(n)}-640.webp 640w,img/${k+z(n)}-1280.webp 1280w,img/${k+z(n)}-2200.webp 2200w" sizes="(max-width:760px) 100vw,${LAY[k][i]=="w"?"100vw":LAY[k][i]=="t"?"34vw":"50vw"}" alt="${N[n]}"><span><i>${z(n)}</i>${N[n]}</span></button>`).join(""))};
 $(".gal .seg").onclick=e=>{const b=e.target.closest("button");if(b)gal(b.dataset.f)};gal("p");
 /* portfolio */

@@ -68,3 +68,4 @@ dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01s!important;transition:none!important}}
 
 .jn .rooms li{align-items:baseline}@media(max-width:760px){.jn .rooms li{font-size:14px;gap:8px}.big{max-width:none;width:92%;font-size:clamp(36px,10.4vw,64px)}}
+html:has(dialog[open]){overflow:hidden}

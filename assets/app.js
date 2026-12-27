@@ -44,9 +44,15 @@ $(".gal .seg").onclick=e=>{const b=e.target.closest("button");if(b)gal(b.dataset
 /* portfolio */
 const T=C.portfolio.pages;let pg=1;$("#popen").href=$("#pdown").href=C.portfolio.pdf;$("#pdown span").textContent=C.portfolio.size;
 set("#thumbs",Array.from({length:T},(_,i)=>`<button data-p="${i+1}" aria-label="Page ${i+1}"><img loading="lazy" src="portfolio/t${z(i+1)}.webp" width="112" height="79" alt=""></button>`).join(""));
-const page=n=>{pg=Math.max(1,Math.min(T,n));const i=$("#pgi");i.src=`portfolio/${z(pg)}.webp`;i.alt="Portfolio page "+pg;$("#pr").value=pg;$("#po").textContent=pg+" / "+T;$$("#thumbs button").forEach(b=>b.setAttribute("aria-current",b.dataset.p==pg));const b=$(`#thumbs [data-p="${pg}"]`),t=$("#thumbs");t.scrollLeft=b.offsetLeft-t.offsetLeft-t.clientWidth/2+60;if(pg<T)new Image().src=`portfolio/${z(pg+1)}.webp`};
+/* picture, slider, number, thumbnail and buttons always follow pg; the page is kept for the browser session */
+const PK="vireo-page",ld=new Image();
+const page=(n,first)=>{pg=Math.max(1,Math.min(T,Math.round(n)||1));try{sessionStorage.setItem(PK,pg)}catch(e){}
+ const i=$("#pgi"),q=pg,src=`portfolio/${z(q)}.webp`;ld.onload=null;
+ if(i.getAttribute("src")!=src){if(first)i.src=src;else{ld.src=src;if(ld.complete)i.src=src;else{i.src=`portfolio/t${z(q)}.webp`;ld.onload=()=>{if(pg==q)i.src=src;if(q<T)new Image().src=`portfolio/${z(q+1)}.webp`}}}}
+ i.alt="Portfolio page "+pg;$("#pr").value=pg;$("#po").textContent=pg+" / "+T;$("#prev").disabled=pg==1;$("#next").disabled=pg==T;
+ $$("#thumbs button").forEach(b=>b.setAttribute("aria-current",b.dataset.p==pg));const b=$(`#thumbs [data-p="${pg}"]`),t=$("#thumbs");t.scrollLeft=b.offsetLeft-t.offsetLeft-t.clientWidth/2+60};
 $("#prev").onclick=()=>page(pg-1);$("#next").onclick=()=>page(pg+1);$("#pr").oninput=e=>page(+e.target.value);$("#thumbs").onclick=e=>{const b=e.target.closest("button");if(b)page(+b.dataset.p)};$("#pgimg").onclick=()=>open("page");
-$$("#thumbs button")[0].setAttribute("aria-current",true);
+let kept=1;try{kept=+sessionStorage.getItem(PK)||1}catch(e){}page(kept,1);addEventListener("pageshow",()=>page(pg,1));
 /* board and film */
 $("#bpdf").href=$("#bdown").href=C.board.pdf;$("#bdown span").textContent=C.board.size;$("#bopen").onclick=$("#bzoom").onclick=()=>open("board");
 const f=C.film;if(f.youtube||f.file){$("#qfilm").textContent="Watch now";$("#player").innerHTML=f.youtube?`<iframe title="VIREO, project film" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.youtube)}?rel=0" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="none" poster="img/p08-2200.webp" src="${f.file}"></video>`}
@@ -60,10 +66,10 @@ async function open(v){id=v;const d=$("#vw"),im=/^([pa])(\d\d)$/.exec(v),n=im&&+
  $("#vt").textContent=im?`${im[2]}  ${N[n]}`:v=="page"?`Portfolio, page ${pg} of ${T}`:D[v][0];
  $("#vs").hidden=!(im&&ART.includes(n));$$("#vs button").forEach(b=>b.setAttribute("aria-pressed",im&&b.dataset.k==im[1]));
  const o=$("#vo");o.hidden=!(im||v=="board"||v=="page");o.href=im?`originals/VIREO_${im[2]}_${slug(n)}_${im[1]=="p"?"Photorealistic":"Artistic"}_4K.png`:v=="board"?C.board.pdf:C.portfolio.pdf+"#page="+pg;o.textContent=im?"Original 4K file":"PDF";
- $("#vl").hidden=$("#vr").hidden=v!="page"&&!list().length;
+ $("#vl").hidden=$("#vr").hidden=v!="page"&&!list().length;$("#vl").disabled=v=="page"&&pg==1;$("#vr").disabled=v=="page"&&pg==T;
  await lib();if(!os)os=OpenSeadragon({element:$("#osd"),showNavigationControl:false,maxZoomPixelRatio:2,visibilityRatio:.6,gestureSettingsMouse:{clickToZoom:true},animationTime:.7,crossOriginPolicy:false,drawer:"canvas"});
  os.open(v=="page"?{type:"image",url:`portfolio/${z(pg)}.webp`}:v=="board"?C.board.tiles:`tiles/${v}.dzi`)}
-const step=k=>{if(id=="page"){page(pg+k);open("page");return}const l=list();if(l.length)open(l[(l.indexOf(id)+k+l.length)%l.length])};
+const step=k=>{if(id=="page"){if(pg+k<1||pg+k>T)return;page(pg+k);open("page");return}const l=list();if(l.length)open(l[(l.indexOf(id)+k+l.length)%l.length])};
 $("#vl").onclick=()=>step(-1);$("#vr").onclick=()=>step(1);$("#vc").onclick=()=>$("#vw").close();$("#vi").onclick=()=>os&&os.viewport.zoomBy(1.6).applyConstraints();$("#vm").onclick=()=>os&&os.viewport.zoomBy(.625).applyConstraints();
 $("#vs").onclick=e=>{const b=e.target.closest("button");if(b)open(b.dataset.k+id.slice(1))};$("#vw").onclose=()=>os&&os.close();
 addEventListener("keydown",e=>{if($("#vw").open){if(e.key=="ArrowLeft")step(-1);if(e.key=="ArrowRight")step(1)}else if((e.key=="Enter"||e.key==" ")&&e.target.closest&&e.target.closest(".vpt")){e.preventDefault();open(e.target.closest(".vpt").dataset.v)}});

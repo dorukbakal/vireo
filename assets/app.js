@@ -55,8 +55,20 @@ $("#prev").onclick=()=>page(pg-1);$("#next").onclick=()=>page(pg+1);$("#pr").oni
 let kept=1;try{kept=+sessionStorage.getItem(PK)||1}catch(e){}page(kept,1);addEventListener("pageshow",()=>page(pg,1));
 /* board and film */
 $("#bpdf").href=$("#bdown").href=C.board.pdf;$("#bdown span").textContent=C.board.size;$("#bopen").onclick=$("#bzoom").onclick=()=>open("board");
-const f=C.film;if(f.youtube||f.file){$("#qfilm").textContent="Watch now";$("#player").innerHTML=f.youtube?`<iframe title="VIREO, project film" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(f.youtube)}?rel=0" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy"></iframe>`:`<video controls playsinline preload="none" poster="img/p08-2200.webp" src="${f.file}"></video>`}
-else $("#player").innerHTML=`<div class="ph"><img loading="lazy" src="img/p08-2200.webp" alt="Immersive Food Room with a projected landscape from field to table"><div class="in"><div class="pb" aria-hidden="true"></div><h2>Project Film — Coming Soon</h2><p>The film will be shown here.</p></div></div>`;
+const f=C.film,fp=$("#player");$("#qfilm").textContent="Watch now";
+fp.innerHTML=`<div class="fv"><button class="ph" id="fplay" aria-label="Play the project film"><img loading="lazy" src="img/p08-2200.webp" alt=""><span class="in"><span class="pb" aria-hidden="true"></span><strong>Project film</strong><span class="ft">1 min 37 s, with sound</span></span></button></div>
+<div class="wrap fbar"><p>English narration and subtitles.<br>Music: <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">“Luminance” by Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened for this film.</p><div class="acts"><button class="btn o" id="fsub" aria-pressed="true">Subtitles: on</button><a class="btn" href="${f.download}" download>${f.label}</a></div></div>`;
+let fs=true,ftr=null;const fshow=()=>{$("#fsub").textContent="Subtitles: "+(fs?"on":"off");$("#fsub").setAttribute("aria-pressed",fs)};
+$("#fsub").onclick=()=>{fs=!fs;if(ftr)ftr.mode=fs?"showing":"disabled";fshow()};
+$("#fplay").onclick=()=>{const v=document.createElement("video");v.controls=v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.tabIndex=0;v.title="VIREO, project film";
+ const t=document.createElement("track");t.kind="subtitles";t.srclang="en";t.label="English";t.default=fs;t.src=f.subs;v.append(t);v.src=f.file;
+ fp.firstElementChild.replaceChildren(v);ftr=t.track;ftr.mode=fs?"showing":"disabled";
+ v.textTracks.addEventListener("change",()=>{fs=ftr.mode=="showing";fshow()});
+ v.play().catch(()=>{});v.focus({preventScroll:true})};
+/* links to the film: stay on the film while pictures above it are still loading */
+const toFilm=()=>{let y=-1,n=0,stop=0;const end=()=>{stop=1};["wheel","touchstart","keydown","pointerdown"].forEach(e=>addEventListener(e,end,{once:true,passive:true}));
+ const go=()=>{if(stop||n++>40)return;const d=$("#film").getBoundingClientRect().top-64;if(scrollY==y&&Math.abs(d)>3&&innerHeight+scrollY<document.documentElement.scrollHeight-3)scrollTo({top:scrollY+d,behavior:"instant"});y=scrollY;setTimeout(go,120)};setTimeout(go,250)};
+$$('a[href="#film"]').forEach(a=>a.addEventListener("click",()=>setTimeout(toFilm)));if(location.hash=="#film")toFilm();
 /* viewer */
 const D={board:["Final exhibition board, 90 × 180 cm",()=>C.board.pdf],"plan-ground":["Ground floor"],"plan-mezzanine":["Mezzanine, +3.20"],"section-aa":["Section A–A"],"section-dd":["Section D–D"],site:["A future food campus, conceptual site plan"],"axo-overall":["The building as one model"],"axo-section":["Both floors together"]};
 const DR=["axo-overall","axo-section","plan-ground","plan-mezzanine","section-aa","section-dd","site"];

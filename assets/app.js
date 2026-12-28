@@ -56,6 +56,8 @@ let kept=1;try{kept=+sessionStorage.getItem(PK)||1}catch(e){}page(kept,1);addEve
 /* board and film */
 $("#bpdf").href=$("#bdown").href=C.board.pdf;$("#bdown span").textContent=C.board.size;$("#bopen").onclick=$("#bzoom").onclick=()=>open("board");
 /* film: the video stands in index.html with the controls of the browser. This part adds only the cover and the subtitle button. */
+/* an old copy of the page in the phone: load the page again, once */
+if(!$("#fvid")){try{if(!sessionStorage.getItem("vireo-r")){sessionStorage.setItem("vireo-r",1);location.reload()}}catch(e){}}
 const fv=$("#fvid"),ftr=fv.textTracks[0],ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
 let fs=true;const fshow=()=>{$("#fsub").textContent="Subtitles: "+(fs?"on":"off");$("#fsub").setAttribute("aria-pressed",fs)},fset=()=>{if(ftr)ftr.mode=fs?"showing":"disabled";fshow()};
 $("#fsub").onclick=()=>{fs=!fs;fset()};

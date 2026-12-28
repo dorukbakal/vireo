@@ -72,7 +72,7 @@ fv.addEventListener("play",()=>{fc.remove();fset();
 if(ftr)fv.textTracks.addEventListener("change",()=>{if(!fv.paused||fv.currentTime){fs=ftr.mode=="showing";fshow()}});
 /* links to the film: stay on the film while pictures above it are still loading */
 const toFilm=()=>{let y=-1,n=0,stop=0;const end=()=>{stop=1};["wheel","touchstart","keydown","pointerdown"].forEach(e=>addEventListener(e,end,{once:true,passive:true}));
- const go=()=>{if(stop||n++>40)return;const d=$("#film").getBoundingClientRect().top-64;if(scrollY==y&&Math.abs(d)>3&&innerHeight+scrollY<document.documentElement.scrollHeight-3)scrollTo({top:scrollY+d,behavior:"instant"});y=scrollY;setTimeout(go,120)};setTimeout(go,250)};
+ const go=()=>{if(stop||n++>40)return;const d=$("#film").getBoundingClientRect().top-64;if(scrollY==y&&Math.abs(d)>3&&(d<0||innerHeight+scrollY<document.documentElement.scrollHeight-3))scrollTo({top:scrollY+d,behavior:"instant"});y=scrollY;setTimeout(go,120)};setTimeout(go,250)};
 $$('a[href="#film"]').forEach(a=>a.addEventListener("click",()=>setTimeout(toFilm)));if(location.hash=="#film")toFilm();
 /* viewer */
 const D={board:["Final exhibition board, 90 × 180 cm",()=>C.board.pdf],"plan-ground":["Ground floor"],"plan-mezzanine":["Mezzanine, +3.20"],"section-aa":["Section A–A"],"section-dd":["Section D–D"],site:["A future food campus, conceptual site plan"],"axo-overall":["The building as one model"],"axo-section":["Both floors together"]};

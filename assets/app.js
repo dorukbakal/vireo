@@ -55,16 +55,19 @@ $("#prev").onclick=()=>page(pg-1);$("#next").onclick=()=>page(pg+1);$("#pr").oni
 let kept=1;try{kept=+sessionStorage.getItem(PK)||1}catch(e){}page(kept,1);addEventListener("pageshow",()=>page(pg,1));
 /* board and film */
 $("#bpdf").href=$("#bdown").href=C.board.pdf;$("#bdown span").textContent=C.board.size;$("#bopen").onclick=$("#bzoom").onclick=()=>open("board");
-const f=C.film,fp=$("#player");$("#qfilm").textContent="Watch now";
-fp.innerHTML=`<div class="fv"><button class="ph" id="fplay" aria-label="Play the project film"><img loading="lazy" src="img/p08-2200.webp" alt=""><span class="in"><span class="pb" aria-hidden="true"></span><strong>Project film</strong><span class="ft">1 min 37 s, with sound</span></span></button></div>
-<div class="wrap fbar"><p>English narration and subtitles.<br>Music: <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">“Luminance” by Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened for this film.</p><div class="acts"><button class="btn o" id="fsub" aria-pressed="true">Subtitles: on</button>${f.downloads.map(d=>`<a class="btn" href="${d[1]}" download>${d[0]}</a>`).join("")}</div></div>`;
-let fs=true,ftr=null;const fshow=()=>{$("#fsub").textContent="Subtitles: "+(fs?"on":"off");$("#fsub").setAttribute("aria-pressed",fs)};
-$("#fsub").onclick=()=>{fs=!fs;if(ftr)ftr.mode=fs?"showing":"disabled";fshow()};
-$("#fplay").onclick=()=>{const v=document.createElement("video");v.controls=v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.tabIndex=0;v.title="VIREO, project film";
- const t=document.createElement("track");t.kind="subtitles";t.srclang="en";t.label="English";t.default=fs;t.src=f.subs;v.append(t);v.src=f.file;
- fp.firstElementChild.replaceChildren(v);ftr=t.track;ftr.mode=fs?"showing":"disabled";
- v.textTracks.addEventListener("change",()=>{fs=ftr.mode=="showing";fshow()});
- v.play().catch(()=>{});v.focus({preventScroll:true})};
+/* film: the video stands in index.html with the controls of the browser. This part adds only the cover and the subtitle button. */
+const fv=$("#fvid"),ftr=fv.textTracks[0],ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+let fs=true;const fshow=()=>{$("#fsub").textContent="Subtitles: "+(fs?"on":"off");$("#fsub").setAttribute("aria-pressed",fs)},fset=()=>{if(ftr)ftr.mode=fs?"showing":"disabled";fshow()};
+$("#fsub").onclick=()=>{fs=!fs;fset()};
+/* on iPhone and iPad the cover is only a title: the tap goes straight to the player of the device */
+const fc=document.createElement(ios?"div":"button");fc.className="ph"+(ios?" ti":"");
+fc.innerHTML=(ios?"":`<img src="img/p08-2200.webp" loading="lazy" alt="">`)+`<span class="in">${ios?"":`<span class="pb" aria-hidden="true"></span>`}<strong>Project film</strong><span class="ft">1 min 37 s, with sound</span></span>`;
+if(!ios){fc.id="fplay";fc.setAttribute("aria-label","Play the project film");fc.onclick=()=>{fc.remove();const p=fv.play();if(p)p.catch(()=>{});fv.focus({preventScroll:true})}}
+$("#player").append(fc);
+fv.addEventListener("play",()=>{fc.remove();fset();
+ /* never let a subtitle file that does not load hold back the film */
+ setTimeout(()=>{const t=$("#ftrk");if(t&&t.readyState==1&&fv.readyState<3)t.remove()},6000)},{once:true});
+if(ftr)fv.textTracks.addEventListener("change",()=>{if(!fv.paused||fv.currentTime){fs=ftr.mode=="showing";fshow()}});
 /* links to the film: stay on the film while pictures above it are still loading */
 const toFilm=()=>{let y=-1,n=0,stop=0;const end=()=>{stop=1};["wheel","touchstart","keydown","pointerdown"].forEach(e=>addEventListener(e,end,{once:true,passive:true}));
  const go=()=>{if(stop||n++>40)return;const d=$("#film").getBoundingClientRect().top-64;if(scrollY==y&&Math.abs(d)>3&&innerHeight+scrollY<document.documentElement.scrollHeight-3)scrollTo({top:scrollY+d,behavior:"instant"});y=scrollY;setTimeout(go,120)};setTimeout(go,250)};

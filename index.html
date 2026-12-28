@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#102F28">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=34g">
 </head>
 <body>
 <a class="skip" href="#concept">Skip to content</a>
@@ -30,7 +30,7 @@
 <div class="quick">
   <a href="#portfolio"><img src="portfolio/t01.webp" alt="" width="360" height="255"><span><b>Portfolio</b>63 pages, A4</span></a>
   <a href="#board"><img src="img/board-700.webp" alt="" width="700" height="1400"><span><b>Exhibition board</b>90 × 180 cm</span></a>
-  <a href="#film"><img src="img/p08-640.webp" alt="" width="640" height="360"><span><b>Project film</b><i id="qfilm">Coming soon</i></span></a>
+  <a href="#film"><img src="img/p08-640.webp" alt="" width="640" height="360"><span><b>Project film</b><i id="qfilm">Watch now</i></span></a>
 </div>
 
 <section id="concept" class="dark problems">
@@ -155,7 +155,10 @@
     <p class="acts"><button class="btn" id="bzoom">Zoom into the board</button><a class="btn o" id="bpdf" target="_blank" rel="noopener">Open the PDF</a><a class="btn o" id="bdown" download>Download, <span></span></a></p></div>
 </div></section>
 
-<section id="film" class="film"><div id="player"></div></section>
+<section id="film" class="film" aria-label="Project film">
+  <div class="fv" id="player"><video id="fvid" controls playsinline webkit-playsinline preload="none" poster="img/p08-2200.webp" src="files/VIREO_Project_Film_1080p.mp4" title="VIREO, project film"><track id="ftrk" kind="subtitles" srclang="en" label="English" src="files/VIREO_Project_Film_EN.vtt" default></video></div>
+  <div class="wrap fbar"><p>English narration and subtitles.<br>Music: <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">“Luminance” by Scott Buckley</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened for this film.</p><div class="acts"><button class="btn o" id="fsub" aria-pressed="true">Subtitles: on</button><a class="btn o" id="fopen" href="files/VIREO_Project_Film_1080p.mp4" target="_blank" rel="noopener">Open video directly</a><a class="btn" href="https://github.com/dorukbakal/vireo/releases/download/film/VIREO_Project_Film_FINAL_1080p.mp4" download>Download in high quality, 196 MB</a><a class="btn" href="https://github.com/dorukbakal/vireo/releases/download/film/VIREO_Project_Film_FINAL_1080p_EN_Subtitles.mp4" download>Download with subtitles, 195 MB</a></div></div>
+</section>
 
 <section id="credits" class="cred"><div class="wrap cgrid">
   <div class="who"><img src="img/db.svg" alt="db." width="110"><h2>Doruk Bakal</h2><p>Izmir University of Economics<br>Interior Architecture and Environmental Design<br>IA401, Fall 2026/27</p></div>
@@ -168,7 +171,7 @@
 <footer><img src="img/logo-white.svg" alt="VIREO, A New Food Culture" width="168" height="48"><a href="#top">Back to the top</a></footer>
 
 <dialog id="vw" aria-label="Image viewer"><div class="vbar"><b id="vt"></b><span class="sp"></span><div class="seg" id="vs" hidden><button data-k="p">Photorealistic</button><button data-k="a">Artistic</button></div><a id="vo" class="vb" target="_blank" rel="noopener">Original file</a><button class="vb" id="vi" aria-label="Zoom in">+</button><button class="vb" id="vm" aria-label="Zoom out">−</button><button class="vb" id="vc">Close</button></div><div id="osd"></div><button class="na l" id="vl" aria-label="Previous">←</button><button class="na r" id="vr" aria-label="Next">→</button></dialog>
-<script src="config.js"></script>
-<script src="assets/app.js"></script>
+<script src="config.js?v=34g"></script>
+<script src="assets/app.js?v=34g"></script>
 </body>
 </html>
